@@ -88,11 +88,13 @@
     .main-nav a:hover { color: var(--text); }
     .main-nav a.active { color: var(--accent); background: var(--accent-soft); }
     @media (max-width: 560px) {
+      .site-header { padding: 0 12px; gap: 6px; }
       .brand-text small { display: none; }
-      .brand-text strong { font-size: 15px; }
-      .mark { width: 30px; height: 30px; }
-      .main-nav a { padding: 7px 9px; font-size: 13px; }
-      .brand { gap: 8px; }
+      .brand-text strong { font-size: 13.5px; letter-spacing: .04em; white-space: nowrap; }
+      .mark { width: 27px; height: 27px; }
+      .brand { gap: 6px; }
+      .main-nav { gap: 0; }
+      .main-nav a { padding: 6px 7px; font-size: 12px; }
     }
 
     /* ---------- Buttons & pills ---------- */
