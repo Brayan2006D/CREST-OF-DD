@@ -1467,8 +1467,9 @@
         const url = waLink(lastMessage);
         openWhatsApp.href = url;
         resultSub.textContent = "WhatsApp is opening with your details — if it didn't, tap Open WhatsApp below.";
-        const win = window.open(url, "_blank", "noopener");
-        if (!win) resultSub.textContent = "Tap Open WhatsApp below to send your inquiry.";
+        const win = window.open(url, "_blank");
+        if (win) { try { win.opener = null; } catch (err) {} }
+        else { resultSub.textContent = "Tap Open WhatsApp below to send your inquiry."; }
       } else {
         openWhatsApp.hidden = true;
         resultSub.textContent = "Copy your inquiry and send it to Brayan on TikTok @its_brayan_demiya.";
