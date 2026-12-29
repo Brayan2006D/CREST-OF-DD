@@ -1,0 +1,1552 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#08080a">
+  <title>CREST OF DD — Photography by Brayan</title>
+  <meta name="description" content="CREST OF DD by Brayan — weddings, birthdays, and moments worth keeping. Wedding, birthday and event photography, plus travel, street, portraits and hand-edited works, shot on camera and phone.">
+  <meta property="og:title" content="CREST OF DD — Photography by Brayan">
+  <meta property="og:description" content="Weddings, birthdays, and moments worth keeping — photography by Brayan, shot on camera and phone and edited by hand.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/golden-hour.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%2308080a' stroke='%23e3b34f' stroke-width='2'/%3E%3Ccircle cx='20' cy='20' r='6' fill='none' stroke='%23e3b34f' stroke-width='1.6'/%3E%3Cpath d='M20 12v6M27 16l-5 4M27 25l-6-1M20 28v-6M13 25l5-4M13 16l6 1' stroke='%23e3b34f' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #08080a;
+      --surface: #121216;
+      --surface-2: #1b1b21;
+      --text: #f4f1ea;
+      --dim: #b6b0bf;
+      --border: #2c2c35;
+      --accent: #e3b34f;
+      --accent-2: #f0c368;
+      --accent-soft: rgba(227, 179, 79, .14);
+      --on-accent: #1a1405;
+      --radius: 14px;
+      --font-display: 'Playfair Display', Didot, 'Bodoni MT', Georgia, 'Times New Roman', serif;
+      --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+      --font-sinhala: 'Noto Sans Sinhala', 'Iskoola Pota', 'Nirmala UI', 'Inter', sans-serif;
+      --header-h: 64px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    html.no-scroll, html.no-scroll body { overflow: hidden; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; }
+    ::selection { background: var(--accent); color: var(--on-accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+    .display { font-family: var(--font-display); font-weight: 500; letter-spacing: .01em; text-wrap: balance; }
+    .eyebrow {
+      margin: 0 0 14px; font-size: 11px; font-weight: 600;
+      letter-spacing: .34em; text-transform: uppercase; color: var(--accent);
+    }
+    .meta { color: var(--dim); }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      height: var(--header-h); padding: 0 clamp(16px, 4vw, 40px);
+      background: rgba(8, 8, 10, .72);
+      -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+      transition: background .25s ease;
+    }
+    .site-header.scrolled { background: rgba(8, 8, 10, .92); }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; min-width: 0; }
+    .mark { width: 34px; height: 34px; color: var(--accent); flex: none; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1; }
+    .brand-text strong { font-family: var(--font-display); font-weight: 500; font-size: 17px; letter-spacing: .07em; }
+    .brand-text small { margin-top: 4px; font-size: 8.5px; letter-spacing: .34em; color: var(--dim); }
+    .main-nav { display: flex; align-items: center; gap: 2px; }
+    .main-nav a {
+      text-decoration: none; font-size: 14px; font-weight: 500; color: var(--dim);
+      padding: 8px 14px; border-radius: 999px; white-space: nowrap;
+      transition: color .2s ease, background .2s ease;
+    }
+    .main-nav a:hover { color: var(--text); }
+    .main-nav a.active { color: var(--accent); background: var(--accent-soft); }
+    @media (max-width: 560px) {
+      .brand-text small { display: none; }
+      .brand-text strong { font-size: 15px; }
+      .mark { width: 30px; height: 30px; }
+      .main-nav a { padding: 7px 9px; font-size: 13px; }
+      .brand { gap: 8px; }
+    }
+
+    /* ---------- Buttons & pills ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 999px; border: 1px solid transparent;
+      font-size: 14.5px; font-weight: 600; text-decoration: none; cursor: pointer;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn svg { width: 17px; height: 17px; flex: none; }
+    .btn-gold { background: var(--accent); color: var(--on-accent); }
+    .btn-gold:hover { background: var(--accent-2); }
+    .btn-outline { border-color: rgba(255, 255, 255, .24); color: var(--text); background: rgba(255, 255, 255, .03); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-wa { background: #1fa855; color: #fff; }
+    .btn-wa:hover { background: #23b95f; }
+    .pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: transparent; color: var(--dim); font-size: 13.5px; font-weight: 500;
+      cursor: pointer; transition: color .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .pill:hover { color: var(--text); border-color: rgba(255, 255, 255, .26); }
+    .pill[aria-pressed="true"] { background: var(--accent-soft); border-color: rgba(227, 179, 79, .5); color: var(--accent); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; min-height: 100svh; display: flex; align-items: center;
+      padding: calc(var(--header-h) + clamp(28px, 6vh, 64px)) clamp(16px, 4vw, 40px) clamp(40px, 7vh, 72px);
+      overflow: hidden; isolation: isolate;
+    }
+    .hero-bg { position: absolute; inset: 0; z-index: -2; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; animation: hero-drift 26s ease-in-out infinite alternate; will-change: transform; }
+    @keyframes hero-drift { from { transform: scale(1.02); } to { transform: scale(1.08); } }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(8, 8, 10, .95) 0%, rgba(8, 8, 10, .8) 36%, rgba(8, 8, 10, .3) 70%, rgba(8, 8, 10, .55) 100%),
+        linear-gradient(180deg, rgba(8, 8, 10, .6) 0%, rgba(8, 8, 10, 0) 26%, rgba(8, 8, 10, .55) 76%, var(--bg) 100%);
+    }
+    .hero-inner {
+      width: 100%; max-width: 1180px; margin: 0 auto;
+      display: grid; grid-template-columns: minmax(0, 1fr) 320px;
+      align-items: center; gap: clamp(24px, 5vw, 64px);
+    }
+    .hero-title {
+      margin: 0; font-family: var(--font-display); font-weight: 500;
+      font-size: clamp(3.05rem, 7.6vw, 6.3rem); line-height: .95; letter-spacing: .025em;
+    }
+    .hero-title .gold { color: var(--accent); font-style: italic; }
+    .hero-sub {
+      margin: 20px 0 0; font-family: var(--font-display); font-style: italic;
+      font-size: clamp(1.25rem, 2.1vw, 1.65rem); line-height: 1.3; color: var(--accent);
+    }
+    .hero-lead { margin: 16px 0 0; max-width: 540px; font-size: 15.5px; color: #ddd7cd; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: clamp(20px, 3vw, 36px); margin: 36px 0 0; }
+    .hero-stats .stat strong { display: block; font-family: var(--font-display); font-weight: 500; font-size: 30px; line-height: 1; color: var(--accent); }
+    .hero-stats .stat span { display: block; margin-top: 7px; font-size: 10px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--dim); }
+    .hero-credit { margin: 26px 0 0; font-size: 11.5px; color: rgba(182, 176, 191, .82); }
+
+    .shoot-card {
+      background: rgba(16, 14, 11, .56);
+      border: 1px solid rgba(227, 179, 79, .28);
+      border-radius: 22px; padding: 24px 24px 20px;
+      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+    }
+    .shoot-card h2 { margin: 0 0 12px; font-size: 10.5px; font-weight: 600; letter-spacing: .34em; text-transform: uppercase; color: var(--accent); }
+    .shoot-card ol { list-style: none; margin: 0; padding: 0; }
+    .shoot-card li + li { border-top: 1px solid rgba(255, 255, 255, .08); }
+    .shoot-card a { display: flex; align-items: baseline; gap: 14px; padding: 13px 0; text-decoration: none; transition: transform .2s ease; }
+    .shoot-card a:hover { transform: translateX(3px); }
+    .shoot-card .num { flex: none; width: 24px; font-family: var(--font-display); font-size: 17px; color: var(--accent); }
+    .shoot-card strong { display: block; font-family: var(--font-display); font-weight: 500; font-size: 20px; line-height: 1.2; }
+    .shoot-card small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.4; color: var(--dim); }
+    .shoot-card .note { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .08); font-size: 11.5px; line-height: 1.5; color: var(--dim); }
+
+    @media (max-width: 960px) {
+      .hero { align-items: flex-end; min-height: auto; padding-top: calc(var(--header-h) + 34vh); }
+      .hero-inner { grid-template-columns: 1fr; }
+      .shoot-card { order: 2; }
+    }
+
+    /* ---------- Sections ---------- */
+    .section { max-width: 1220px; margin: 0 auto; padding: clamp(52px, 8vw, 104px) clamp(16px, 4vw, 40px); scroll-margin-top: var(--header-h); }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 28px; flex-wrap: wrap; margin-bottom: 32px; }
+    .section-title { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(2.1rem, 4.2vw, 3.4rem); line-height: 1.05; letter-spacing: .01em; }
+    .section-title em { color: var(--accent); font-style: italic; }
+    .section-note { margin: 0; font-size: 14.5px; color: var(--dim); }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.22, 1, .36, 1), transform .8s cubic-bezier(.22, 1, .36, 1); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transition: none; transform: none; }
+      .hero-bg img { animation: none; }
+      .card-media img, .best-card img, .collection-card img { transition: none; }
+    }
+
+    /* ---------- Best Of ---------- */
+    .best-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: start; }
+    .best-card {
+      position: relative; display: block; width: 100%; padding: 0; overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .09); border-radius: 22px; background: var(--surface);
+      text-align: left; cursor: zoom-in; color: var(--text);
+    }
+    .best-card.lead { grid-column: span 2; border-color: rgba(227, 179, 79, .55); }
+    .best-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+    .best-card.lead img { aspect-ratio: 3 / 2; }
+    .best-card:not(.lead) img { aspect-ratio: 1 / 1; }
+    .best-card:hover img { transform: scale(1.04); }
+    .best-overlay {
+      position: absolute; inset: auto 0 0 0; padding: 46px 20px 16px;
+      background: linear-gradient(180deg, rgba(8, 8, 10, 0) 0%, rgba(8, 8, 10, .72) 55%, rgba(8, 8, 10, .92) 100%);
+    }
+    .best-overlay h3 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.2; }
+    .best-overlay p { margin: 5px 0 0; font-size: 12px; color: #d2ccc2; }
+    @media (max-width: 820px) {
+      .best-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .best-card.lead { grid-column: span 2; }
+      .best-card.lead img { aspect-ratio: 4 / 3; }
+    }
+    @media (max-width: 480px) {
+      .best-grid { grid-template-columns: 1fr; }
+      .best-card.lead { grid-column: auto; }
+    }
+
+    /* ---------- Gallery ---------- */
+    .controls { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
+    .search { position: relative; flex: 1 1 260px; max-width: 520px; }
+    .search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; color: var(--dim); pointer-events: none; }
+    .search input {
+      width: 100%; padding: 12px 18px 12px 44px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font: inherit; font-size: 14.5px; outline: none;
+    }
+    .search input::placeholder { color: #8c8794; }
+    .search input:focus { border-color: var(--accent); }
+    .order { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: var(--dim); }
+    .order select {
+      padding: 11px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font: inherit; font-size: 14px; cursor: pointer;
+    }
+    .order select:focus { border-color: var(--accent); outline: none; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .gallery-count { margin: 20px 0 0; font-size: 12.5px; color: var(--dim); }
+    .photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    @media (min-width: 680px) { .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .photo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
+    .card {
+      display: flex; flex-direction: column; overflow: hidden; background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, .06); border-radius: 18px;
+    }
+    .card-media {
+      position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0;
+      border: 0; overflow: hidden; background: var(--surface-2); cursor: zoom-in;
+    }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .card-media:hover img { transform: scale(1.04); }
+    .badges { position: absolute; left: 10px; top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge {
+      padding: 5px 9px; border-radius: 999px; font-size: 9.5px; font-weight: 600;
+      letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+      background: rgba(8, 8, 10, .74); border: 1px solid rgba(227, 179, 79, .55);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    }
+    .badge.plain { color: var(--text); border-color: rgba(255, 255, 255, .3); }
+    .card-body { padding: 13px 14px 2px; }
+    .card-body h3 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 19px; line-height: 1.2; }
+    .card-body .meta { margin: 5px 0 0; font-size: 11.5px; line-height: 1.45; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px 8px 14px; margin-top: auto; }
+    .device { display: inline-flex; align-items: center; color: var(--dim); }
+    .device svg { width: 15px; height: 15px; }
+    .like {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 999px;
+      border: 1px solid transparent; background: transparent; color: var(--dim);
+      font-size: 12.5px; cursor: pointer; transition: color .2s ease, border-color .2s ease, transform .15s ease;
+    }
+    .like svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+    .like:hover { color: var(--text); border-color: rgba(255, 255, 255, .16); }
+    .like:active { transform: scale(.94); }
+    .like[aria-pressed="true"] { color: #f0708a; border-color: rgba(240, 112, 138, .35); }
+    .like[aria-pressed="true"] svg { fill: currentColor; }
+    .empty { margin-top: 28px; padding: 34px 22px; text-align: center; border: 1px dashed var(--border); border-radius: 18px; color: var(--dim); }
+    .empty p { margin: 0 0 14px; }
+
+    /* ---------- Edited works ---------- */
+    .edited-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+    .edited-copy p.lead { margin: 0 0 26px; font-size: 15.5px; color: #d7d2c9; max-width: 470px; }
+    .edited-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .ba-stage { width: 100%; }
+    .ba {
+      position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 70svh;
+      overflow: hidden; border-radius: 20px; border: 1px solid rgba(255, 255, 255, .1);
+      background: #050506; cursor: ew-resize; touch-action: pan-y; user-select: none;
+      -webkit-user-select: none;
+    }
+    .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .ba-before { clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0); }
+    .ba-handle {
+      position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 2px;
+      transform: translateX(-1px); background: var(--accent); pointer-events: none;
+      box-shadow: 0 0 14px rgba(0, 0, 0, .55);
+    }
+    .ba-handle::after {
+      content: "↔"; position: absolute; top: 50%; left: 50%; width: 38px; height: 38px;
+      transform: translate(-50%, -50%); border-radius: 50%;
+      display: grid; place-items: center; background: var(--accent); color: var(--on-accent);
+      font-size: 15px; font-weight: 600; box-shadow: 0 4px 18px rgba(0, 0, 0, .45);
+    }
+    .ba-tag {
+      position: absolute; top: 14px; padding: 5px 10px; border-radius: 999px;
+      font-size: 10px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+      background: rgba(8, 8, 10, .68); border: 1px solid rgba(255, 255, 255, .18);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); pointer-events: none;
+    }
+    .ba-tag.before { left: 14px; }
+    .ba-tag.after { right: 14px; color: var(--accent); border-color: rgba(227, 179, 79, .5); }
+    .ba-range {
+      width: 100%; margin: 16px 0 0; accent-color: var(--accent); cursor: pointer; height: 22px;
+    }
+    .ba-hint { margin: 2px 0 0; text-align: center; font-size: 12px; color: var(--dim); }
+    .ba-caption { margin: 6px 0 0; text-align: center; font-size: 12.5px; color: #cfcac0; }
+    @media (max-width: 900px) { .edited-grid { grid-template-columns: 1fr; } }
+
+    /* ---------- Shoots / booking ---------- */
+    .shoots-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
+    .shoots-intro { margin: 0 0 26px; max-width: 520px; font-size: 15.5px; color: #d7d2c9; }
+    .price-list { display: grid; gap: 12px; }
+    .price-card {
+      display: flex; align-items: flex-start; gap: 14px; padding: 18px;
+      border: 1px solid var(--border); border-radius: 18px; background: var(--surface);
+    }
+    .p-ico { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+    .p-ico svg { width: 20px; height: 20px; }
+    .price-card h3 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 21px; line-height: 1.2; }
+    .price-card p { margin: 4px 0 0; font-size: 13px; line-height: 1.5; color: var(--dim); }
+    .price { flex: none; margin-left: auto; text-align: right; padding-left: 8px; }
+    .price .from { display: block; font-size: 9.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
+    .price strong { display: block; margin-top: 2px; font-family: var(--font-display); font-weight: 500; font-size: 19px; white-space: nowrap; color: var(--accent); }
+    .price-note { margin: 18px 0 0; font-size: 13px; color: var(--dim); }
+    .wa-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+    .wa-row .wa-number { font-size: 13px; color: var(--dim); }
+
+    .book-card {
+      padding: clamp(22px, 3vw, 32px); border: 1px solid var(--border); border-radius: 24px;
+      background: var(--surface); scroll-margin-top: calc(var(--header-h) + 16px);
+    }
+    .book-card h3 { margin: 0 0 8px; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.6rem, 2.4vw, 2rem); line-height: 1.15; }
+    .book-sub { margin: 0; font-size: 14px; color: var(--dim); }
+    .field { display: block; margin-top: 16px; }
+    .field > span { display: block; margin-bottom: 7px; font-size: 13px; color: var(--dim); }
+    .field input, .field textarea {
+      width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font: inherit; font-size: 15px; outline: none;
+      color-scheme: dark;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--accent); }
+    .field textarea { min-height: 96px; resize: vertical; }
+    .field input.invalid { border-color: #e26a7b; }
+    fieldset.field { margin-left: 0; margin-right: 0; padding: 0; border: 0; min-width: 0; }
+    fieldset.field legend { padding: 0; margin-bottom: 8px; font-size: 13px; color: var(--dim); }
+    .event-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .event-pills label { position: relative; display: inline-block; }
+    .event-pills input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+    .event-pills span {
+      display: inline-block; padding: 9px 14px; border-radius: 999px;
+      border: 1px solid var(--border); font-size: 13px; color: var(--dim); cursor: pointer;
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
+    }
+    .event-pills input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+    .event-pills input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .form-msg { margin: 12px 0 0; font-size: 13px; color: #f09aa8; }
+    .form-msg:empty { display: none; }
+    .form-submit { width: 100%; margin-top: 20px; }
+    .fine { margin: 12px 0 0; font-size: 12.5px; color: var(--dim); text-align: center; }
+    .inquiry-result {
+      margin-top: 18px; padding: 16px; border-radius: 16px;
+      border: 1px solid rgba(227, 179, 79, .4); background: var(--accent-soft);
+    }
+    .inquiry-result h4 { margin: 0 0 2px; font-family: var(--font-display); font-weight: 500; font-size: 20px; }
+    .inquiry-result .result-sub { margin: 0; font-size: 13px; color: var(--dim); }
+    .inquiry-result pre {
+      margin: 12px 0; padding: 12px; max-height: 190px; overflow: auto; white-space: pre-wrap;
+      word-break: break-word; font-family: var(--font-body); font-size: 12.5px; line-height: 1.55;
+      color: #eae5db; background: rgba(0, 0, 0, .28); border: 1px solid rgba(255, 255, 255, .09); border-radius: 12px;
+    }
+    .result-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .result-actions .btn { padding: 10px 16px; font-size: 13px; }
+    .result-links { margin: 12px 0 0; font-size: 12.5px; color: var(--dim); }
+    .result-links a { color: var(--accent); text-decoration: none; }
+    .result-links a:hover { text-decoration: underline; }
+    @media (max-width: 900px) { .shoots-grid { grid-template-columns: 1fr; } }
+
+    /* ---------- Collections ---------- */
+    .collections-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .collection-card {
+      display: block; padding: 0; overflow: hidden; text-align: left; color: var(--text);
+      border: 1px solid rgba(255, 255, 255, .09); border-radius: 22px; background: var(--surface); cursor: pointer;
+    }
+    .collection-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+    .collection-card:hover img { transform: scale(1.04); }
+    .collection-body { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 20px 20px; }
+    .collection-body .num { font-family: var(--font-display); font-size: 15px; color: var(--accent); letter-spacing: .06em; }
+    .collection-body h3 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-size: 27px; line-height: 1.15; }
+    .collection-body .cnt { display: block; margin-top: 2px; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+    .collection-body .hint { margin: 8px 0 0; font-size: 13px; color: var(--dim); }
+    .collection-arrow { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); display: grid; place-items: center; color: var(--dim); }
+    .collection-arrow svg { width: 15px; height: 15px; }
+    @media (max-width: 720px) { .collections-grid { grid-template-columns: 1fr; } }
+    .cta-band {
+      width: 100%; margin-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 22px 26px; border-radius: 20px; border: 1px solid rgba(227, 179, 79, .35);
+      background: linear-gradient(90deg, rgba(227, 179, 79, .16), rgba(227, 179, 79, .03));
+      color: var(--text); cursor: pointer; text-align: left; transition: border-color .2s ease, transform .2s ease;
+    }
+    .cta-band:hover { border-color: rgba(227, 179, 79, .65); transform: translateY(-1px); }
+    .cta-band strong { display: block; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.3rem, 2.4vw, 1.8rem); line-height: 1.2; }
+    .cta-band small { display: block; margin-top: 4px; font-size: 13px; color: var(--dim); }
+    .cta-band .btn { flex: none; pointer-events: none; }
+
+    /* ---------- About ---------- */
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: clamp(24px, 5vw, 64px); align-items: start; }
+    .about-copy p.lead { margin: 0; max-width: 600px; font-size: 15.5px; color: #d7d2c9; }
+    .about-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; align-items: center; }
+    .text-link {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500;
+      color: var(--accent); text-decoration: none; padding: 8px 4px;
+    }
+    .text-link:hover { text-decoration: underline; }
+    .text-link svg { width: 15px; height: 15px; }
+    .glance { padding: 24px; border: 1px solid var(--border); border-radius: 22px; background: var(--surface); }
+    .glance h3 { margin: 0 0 8px; font-size: 10.5px; font-weight: 600; letter-spacing: .34em; text-transform: uppercase; color: var(--accent); }
+    .glance dl { margin: 0; }
+    .glance dl div { display: flex; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .07); font-size: 14px; }
+    .glance dl div:last-child { border-bottom: 0; padding-bottom: 2px; }
+    .glance dt { color: var(--dim); }
+    .glance dd { margin: 0; text-align: right; font-weight: 500; }
+    @media (max-width: 860px) { .about-grid { grid-template-columns: 1fr; } }
+
+    /* ---------- Footer ---------- */
+    .site-footer { border-top: 1px solid rgba(255, 255, 255, .08); background: #060607; }
+    .footer-inner {
+      max-width: 1220px; margin: 0 auto; padding: 48px clamp(16px, 4vw, 40px) 30px;
+      display: grid; grid-template-columns: 1fr auto; gap: 24px 32px; align-items: start;
+    }
+    .footer-brand .footer-logo { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 25px; letter-spacing: .05em; }
+    .footer-brand .footer-by { margin: 2px 0 0; font-size: 10px; font-weight: 600; letter-spacing: .34em; text-transform: uppercase; color: var(--dim); }
+    .footer-brand .footer-line { margin: 14px 0 0; font-size: 13px; color: var(--dim); }
+    .footer-line a { color: var(--accent); text-decoration: none; }
+    .footer-line a:hover { text-decoration: underline; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .footer-nav a { text-decoration: none; font-size: 13.5px; color: var(--dim); padding: 7px 12px; border-radius: 999px; transition: color .2s ease, background .2s ease; }
+    .footer-nav a:hover { color: var(--accent); background: var(--accent-soft); }
+    .footer-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; }
+    .footer-copy { grid-column: 1 / -1; margin: 4px 0 0; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .07); font-size: 12.5px; color: var(--dim); }
+    @media (max-width: 640px) { .footer-inner { grid-template-columns: 1fr; } }
+
+    /* ---------- Lightbox ---------- */
+    .lightbox { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .lightbox[hidden] { display: none; }
+    .lb-backdrop { position: absolute; inset: 0; background: rgba(4, 4, 6, .9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .lb-panel {
+      position: relative; width: min(940px, 100%); max-height: 92svh; overflow: auto; overscroll-behavior: contain;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, .65);
+    }
+    .lb-media { position: relative; display: flex; align-items: center; justify-content: center; background: #050506; }
+    .lb-media img { max-width: 100%; max-height: 62svh; width: auto; height: auto; object-fit: contain; }
+    .lb-info { padding: 18px 22px 22px; }
+    .lb-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+    .lb-head h3 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; }
+    .lb-head .meta { margin: 5px 0 0; font-size: 12.5px; }
+    .lb-text { margin: 14px 0 0; font-family: var(--font-sinhala); font-size: 14.5px; line-height: 1.7; color: #e6e1d7; }
+    .lb-text:empty { display: none; }
+    .lb-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+    .lb-tag { padding: 5px 10px; border-radius: 999px; font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; border: 1px solid var(--border); color: var(--dim); }
+    .lb-tag.gold { color: var(--accent); border-color: rgba(227, 179, 79, .5); background: var(--accent-soft); }
+    .lb-toggle { margin-left: auto; }
+    .lb-btn {
+      display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .16); background: rgba(8, 8, 10, .7); color: var(--text);
+      font-size: 20px; line-height: 1; cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .lb-btn:hover { background: rgba(30, 30, 36, .9); border-color: var(--accent); }
+    .lb-close { position: absolute; top: 16px; right: 16px; z-index: 102; }
+    .lb-prev, .lb-next { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; }
+    .lb-prev { left: 12px; }
+    .lb-next { right: 12px; }
+    .lightbox .like { font-size: 14px; }
+    .lightbox .like svg { width: 20px; height: 20px; }
+    @media (max-width: 640px) {
+      .lb-btn { width: 38px; height: 38px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#top" aria-label="CREST OF DD — back to top">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="20" cy="20" r="7.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M20 11.6V4.5M27.3 15.8L33.4 12.3M27.3 24.2L33.4 27.7M20 28.4V35.5M12.7 24.2L6.6 27.7M12.7 15.8L6.6 12.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand-text">
+        <strong>CREST OF DD</strong>
+        <small>BY BRAYAN</small>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#gallery" data-nav="gallery" class="active">Gallery</a>
+      <a href="#shoots" data-nav="shoots">Shoots</a>
+      <a href="#collections" data-nav="collections">Collections</a>
+      <a href="#about" data-nav="about">About</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="images/golden-hour.jpg" alt="" width="1064" height="1400" fetchpriority="high">
+      </div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Photography · By Brayan</p>
+          <h1 class="hero-title">CREST OF <span class="gold">DD</span></h1>
+          <p class="hero-sub">Weddings, birthdays, and moments worth keeping</p>
+          <p class="hero-lead">Wedding, birthday and event photography — plus travel, street, portraits and hand-edited work. Shot on camera and phone, finished one frame at a time.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#gallery">View the gallery
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+            </a>
+            <a class="btn btn-outline" href="#book">Book a shoot</a>
+          </div>
+          <div class="hero-stats" aria-label="Portfolio at a glance">
+            <div class="stat"><strong>8</strong><span>Photos</span></div>
+            <div class="stat"><strong>1</strong><span>On camera</span></div>
+            <div class="stat"><strong>7</strong><span>On phone</span></div>
+          </div>
+          <p class="hero-credit">Cover: Golden hour by sea · Sri Lanka/Carolina Beach/Chilaw</p>
+        </div>
+
+        <aside class="shoot-card" aria-label="What I shoot">
+          <h2>What I shoot</h2>
+          <ol>
+            <li><a href="#shoots"><span class="num">01</span><span><strong>Weddings</strong><small>The day, the details, the people you love</small></span></a></li>
+            <li><a href="#shoots"><span class="num">02</span><span><strong>Birthdays</strong><small>Cake, candles, and happy faces</small></span></a></li>
+            <li><a href="#shoots"><span class="num">03</span><span><strong>Events</strong><small>Engagements, homecomings, celebrations</small></span></a></li>
+            <li><a href="#edited"><span class="num">04</span><span><strong>Edited Works</strong><small>Before and after — drag to see the edit</small></span></a></li>
+          </ol>
+          <p class="note">Edited photographs carry a slider — slide it across any edited photo to see the original frame beside the finished edit.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= BEST OF ================= -->
+    <section class="section" id="best">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Best Of</p>
+          <h2 class="section-title">The best work</h2>
+        </div>
+        <p class="section-note">Chosen by me — the work I am proudest of</p>
+      </div>
+      <div class="best-grid reveal">
+        <button class="best-card lead" type="button" data-open="4" aria-label="View A Library of Stars larger">
+          <img src="images/library-of-stars.jpg" alt="A Library of Stars" width="1320" height="882" loading="lazy" decoding="async">
+          <div class="best-overlay">
+            <h3>A Library of Stars</h3>
+            <p>Travel · Korea/Seoul/Starfield Library</p>
+          </div>
+        </button>
+        <button class="best-card" type="button" data-open="2" aria-label="View City Lights at Dusk larger">
+          <img src="images/city-lights-at-dusk.jpg" alt="City Lights at Dusk" width="1193" height="896" loading="lazy" decoding="async">
+          <div class="best-overlay">
+            <h3>City Lights at Dusk</h3>
+            <p>Travel · Korea/Suwon</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= GALLERY ================= -->
+    <section class="section" id="gallery">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">The Gallery</p>
+          <h2 class="section-title">My photographs</h2>
+        </div>
+        <p class="section-note">Everything shot on camera and phone, including the edited work</p>
+      </div>
+
+      <div class="controls reveal">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+          <span class="sr-only">Search photos</span>
+          <input id="searchInput" type="search" placeholder="Search photos" autocomplete="off" aria-label="Search photos">
+        </label>
+        <label class="order">
+          <span>Order</span>
+          <select id="sortSelect" aria-label="Order photos are shown in">
+            <option value="curated">In my chosen order</option>
+            <option value="newest">Newest first</option>
+            <option value="liked">Most liked first</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="pills reveal" role="group" aria-label="Choose a collection" id="collectionPills">
+        <button class="pill" type="button" data-collection-filter="all" aria-pressed="true">All</button>
+        <button class="pill" type="button" data-collection-filter="travel" aria-pressed="false">Travel</button>
+        <button class="pill" type="button" data-collection-filter="street" aria-pressed="false">Street</button>
+      </div>
+      <div class="pills reveal" role="group" aria-label="Choose how photos were shot" id="typePills">
+        <button class="pill" type="button" data-type-filter="all" aria-pressed="true">Camera + Phone</button>
+        <button class="pill" type="button" data-type-filter="camera" aria-pressed="false">Camera only</button>
+        <button class="pill" type="button" data-type-filter="phone" aria-pressed="false">Phone only</button>
+        <button class="pill" type="button" data-type-filter="edited" aria-pressed="false">Edited</button>
+      </div>
+
+      <p class="gallery-count" id="galleryCount" role="status" aria-live="polite">Showing 8 photos</p>
+      <div class="photo-grid" id="photoGrid"></div>
+      <div class="empty" id="galleryEmpty" hidden>
+        <p id="galleryEmptyText">No photos match your search.</p>
+        <button class="pill" type="button" id="clearFilters">Clear filters</button>
+      </div>
+    </section>
+
+    <!-- ================= EDITED WORKS ================= -->
+    <section class="section" id="edited">
+      <div class="edited-grid">
+        <div class="edited-copy reveal">
+          <p class="eyebrow">Edited Works</p>
+          <h2 class="section-title" style="margin-bottom:18px">Before, after, <em>and the hand in between</em></h2>
+          <p class="lead">Drag the slider across <strong>Christmas in the City</strong> to see the original frame become the finished photograph — colour, light and mood, edited by me.</p>
+          <div class="edited-actions">
+            <button class="btn btn-gold" type="button" id="seeEdited">
+              See all edited works
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <button class="btn btn-outline" type="button" data-open="5">Open this photo</button>
+          </div>
+        </div>
+
+        <div class="edited-media reveal">
+          <div class="ba-stage">
+            <div class="ba" id="ba" style="--pos: 50%;">
+              <img class="ba-after" src="images/christmas-in-the-city.jpg" alt="Christmas in the City — after editing" width="1122" height="1122">
+              <img class="ba-before" src="images/christmas-in-the-city-before.jpg" alt="Christmas in the City — before editing" width="1050" height="1400">
+              <span class="ba-tag before">Before</span>
+              <span class="ba-tag after">After</span>
+              <span class="ba-handle" aria-hidden="true"></span>
+            </div>
+            <input class="ba-range" id="baRange" type="range" min="0" max="100" step="0.1" value="50" aria-label="Before after comparison slider">
+            <p class="ba-hint">Drag the slider to compare before and after</p>
+            <p class="ba-caption">Christmas in the City · Korea/Seoul</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SHOOTS ================= -->
+    <section class="section" id="shoots">
+      <div class="shoots-grid">
+        <div class="shoots-info reveal">
+          <p class="eyebrow">Weddings · Birthdays · Events</p>
+          <h2 class="section-title" style="margin-bottom:18px">Your happiest days,<br><em>through my lens</em></h2>
+          <p class="shoots-intro">I shoot weddings, birthdays, and events — from the pre-shoot to the last smile of the day, captured so that looking back takes you straight to that day again. To book a date, leave your details and I will get back to you.</p>
+
+          <div class="price-list">
+            <div class="price-card">
+              <span class="p-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M12 3l1.5 3L15 4l-1.2 2.8"/></svg>
+              </span>
+              <div>
+                <h3>Wedding Day &amp; Pre-Shoot</h3>
+                <p>From getting ready in the morning to the reception, plus a relaxed pre-shoot that tells your story as a couple</p>
+              </div>
+              <div class="price"><span class="from">from</span><strong>Rs. 75,000</strong></div>
+            </div>
+            <div class="price-card">
+              <span class="p-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16v-3H4zM5 17v-3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M12 12V9M12 3v2M9.5 4.5c0 1.2 1 1.8 2.5 3 1.5-1.2 2.5-1.8 2.5-3"/></svg>
+              </span>
+              <div>
+                <h3>Birthday Shoots</h3>
+                <p>Cake, candles, and everyone you love — the whole celebration, frame by frame</p>
+              </div>
+              <div class="price"><span class="from">from</span><strong>Rs. 20,000</strong></div>
+            </div>
+            <div class="price-card">
+              <span class="p-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.1 4.5.6-3.3 3.1.8 4.5L12 13.2 8.1 15.3l.8-4.5L5.6 7.7l4.5-.6z"/><path d="M5 21h14M7 18h10"/></svg>
+              </span>
+              <div>
+                <h3>Events &amp; Celebrations</h3>
+                <p>Engagements, homecomings, parties, and every happy moment with family all around</p>
+              </div>
+              <div class="price"><span class="from">from</span><strong>Rs. 25,000</strong></div>
+            </div>
+          </div>
+          <p class="price-note">Starting prices — your final quote depends on the date, place and coverage you need. I will confirm it when I reply.</p>
+
+          <div class="wa-row">
+            <a class="btn btn-wa" id="waDirectShoots" href="https://wa.me/94787198588?text=Hi%20Brayan!%20I%20found%20your%20CREST%20OF%20DD%20portfolio%20and%20I%27d%20like%20to%20book%20a%20shoot." target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+              WhatsApp · +94 78 719 8588
+            </a>
+            <span class="wa-number">or send the form and it opens WhatsApp for you</span>
+          </div>
+        </div>
+
+        <div class="book-card reveal" id="book">
+          <p class="eyebrow" style="margin-bottom:8px">Book a Shoot</p>
+          <h3>Reserve your date</h3>
+          <p class="book-sub">Leave your details — I will reply to the contact you give.</p>
+
+          <form id="inquiryForm" novalidate>
+            <label class="field">
+              <span>Your name *</span>
+              <input type="text" name="name" id="inqName" autocomplete="name" required maxlength="80" placeholder="Your name">
+            </label>
+            <label class="field">
+              <span>Phone / WhatsApp / Social handle *</span>
+              <input type="text" name="contact" id="inqContact" autocomplete="tel" required maxlength="80" placeholder="e.g. your phone or WhatsApp number">
+            </label>
+            <fieldset class="field">
+              <legend>Event</legend>
+              <div class="event-pills">
+                <label><input type="radio" name="event" value="Wedding Day" checked><span>Wedding Day</span></label>
+                <label><input type="radio" name="event" value="Birthday Shoot"><span>Birthday Shoot</span></label>
+                <label><input type="radio" name="event" value="Pre-Shoot"><span>Pre-Shoot</span></label>
+                <label><input type="radio" name="event" value="Engagement"><span>Engagement</span></label>
+                <label><input type="radio" name="event" value="Homecoming"><span>Homecoming</span></label>
+                <label><input type="radio" name="event" value="Other Event"><span>Other Event</span></label>
+              </div>
+            </fieldset>
+            <label class="field">
+              <span>Date</span>
+              <input type="date" name="date" id="inqDate">
+            </label>
+            <label class="field">
+              <span>Place</span>
+              <input type="text" name="place" id="inqPlace" maxlength="120" placeholder="City or venue">
+            </label>
+            <label class="field">
+              <span>More details</span>
+              <textarea name="details" id="inqDetails" maxlength="600" rows="3" placeholder="Tell me about the shoot — time, guest count, anything you have in mind"></textarea>
+            </label>
+            <p class="form-msg" id="formMsg" role="alert"></p>
+            <button class="btn btn-gold form-submit" type="submit" id="sendInquiry">
+              Send inquiry
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <p class="fine">No payment here — I reply to your contact to confirm the details.</p>
+          </form>
+
+          <div class="inquiry-result" id="inquiryResult" hidden aria-live="polite">
+            <h4>Your inquiry is ready</h4>
+            <p class="result-sub" id="resultSub">WhatsApp is opening with your details — if it didn't, tap the button below.</p>
+            <pre id="inquiryPreview"></pre>
+            <div class="result-actions">
+              <a class="btn btn-wa" id="openWhatsApp" href="https://wa.me/94787198588" target="_blank" rel="noopener">Open WhatsApp</a>
+              <button class="btn btn-outline" type="button" id="copyInquiry">Copy inquiry</button>
+              <a class="btn btn-outline" href="https://www.tiktok.com/@its_brayan_demiya" target="_blank" rel="noopener">TikTok · @its_brayan_demiya</a>
+            </div>
+            <p class="result-links">Or message me directly on WhatsApp: <a href="https://wa.me/94787198588" target="_blank" rel="noopener">+94 78 719 8588</a> · TikTok <a href="https://www.tiktok.com/@its_brayan_demiya" target="_blank" rel="noopener">@its_brayan_demiya</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COLLECTIONS ================= -->
+    <section class="section" id="collections">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow">Collections</p>
+          <h2 class="section-title">The collections</h2>
+        </div>
+        <p class="section-note">Tap a collection to see its photographs</p>
+      </div>
+
+      <div class="collections-grid reveal">
+        <button class="collection-card" type="button" data-collection="travel" aria-label="View photos in the Travel collection">
+          <img src="images/library-of-stars.jpg" alt="A Library of Stars" width="1320" height="882" loading="lazy" decoding="async">
+          <div class="collection-body">
+            <div>
+              <span class="num">01</span>
+              <h3>Travel</h3>
+              <span class="cnt">7 photos</span>
+              <span class="hint" style="display:block">Places I wander, frames I bring home</span>
+            </div>
+            <span class="collection-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </div>
+        </button>
+        <button class="collection-card" type="button" data-collection="street" aria-label="View photos in the Street collection">
+          <img src="images/night-bus.jpg" alt="Night Bus" width="1050" height="1400" loading="lazy" decoding="async">
+          <div class="collection-body">
+            <div>
+              <span class="num">02</span>
+              <h3>Street</h3>
+              <span class="cnt">1 photo</span>
+              <span class="hint" style="display:block">City streets and night lights</span>
+            </div>
+            <span class="collection-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </div>
+        </button>
+      </div>
+
+      <button class="cta-band reveal" type="button" data-scroll-to="book" aria-label="Book a shoot with me">
+        <span>
+          <strong>Your date, your story</strong>
+          <small>Weddings, birthdays and events — tell me about your day and let's reserve it.</small>
+        </span>
+        <span class="btn btn-gold" aria-hidden="true">Book a shoot with me</span>
+      </button>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about">
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p class="eyebrow">About</p>
+          <h2 class="section-title" style="margin-bottom:18px">Moments worth keeping,<br><em>through my lens</em></h2>
+          <p class="lead">I am Brayan. I shoot weddings, birthdays, and celebrations, and the quiet moments in between — on camera and on phone, edited by hand. Golden evenings, city lights, wedding-day smiles and birthday candles: this is the work, one frame at a time.</p>
+          <div class="about-links">
+            <a class="text-link" href="https://www.tiktok.com/@its_brayan_demiya" target="_blank" rel="noopener">TikTok · @its_brayan_demiya
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </a>
+            <a class="btn btn-wa" id="waDirectAbout" href="https://wa.me/94787198588?text=Hi%20Brayan!%20I%20found%20your%20CREST%20OF%20DD%20portfolio%20and%20I%27d%20like%20to%20ask%20about%20a%20shoot." target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+              WhatsApp · +94 78 719 8588
+            </a>
+            <a class="btn btn-outline" href="#book">Ask about a shoot</a>
+          </div>
+        </div>
+
+        <aside class="glance reveal" aria-label="At a Glance">
+          <h3>At a Glance</h3>
+          <dl>
+            <div><dt>Name</dt><dd>Brayan</dd></div>
+            <div><dt>Shoots</dt><dd>Weddings · Birthdays · Events</dd></div>
+            <div><dt>Gear</dt><dd>Camera + Phone</dd></div>
+            <div><dt>Photos</dt><dd>8</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <p class="footer-logo">CREST OF DD</p>
+        <p class="footer-by">By Brayan</p>
+        <p class="footer-line">Shot on camera &amp; phone · Edited by me · <a href="https://www.tiktok.com/@its_brayan_demiya" target="_blank" rel="noopener">@its_brayan_demiya</a></p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#gallery">Gallery</a>
+        <a href="#shoots">Shoots</a>
+        <a href="#collections">Collections</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="footer-actions">
+        <a class="btn btn-wa" href="https://wa.me/94787198588?text=Hi%20Brayan!%20I%20found%20your%20CREST%20OF%20DD%20portfolio%20and%20I%27d%20like%20to%20book%20a%20shoot." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+          WhatsApp · +94 78 719 8588
+        </a>
+      </div>
+      <p class="footer-copy">© 2026 CREST OF DD · By Brayan. All photos are my own work.</p>
+    </div>
+  </footer>
+
+  <!-- ================= LIGHTBOX ================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <div class="lb-backdrop" data-lb-close></div>
+    <button class="lb-btn lb-close" type="button" id="lbClose" aria-label="Close photo viewer">✕</button>
+    <div class="lb-panel" role="document">
+      <div class="lb-media">
+        <img id="lbImg" src="" alt="">
+        <button class="lb-btn lb-prev" type="button" id="lbPrev" aria-label="Previous photo">‹</button>
+        <button class="lb-btn lb-next" type="button" id="lbNext" aria-label="Next photo">›</button>
+      </div>
+      <div class="lb-info">
+        <div class="lb-head">
+          <div>
+            <h3 id="lbTitle"></h3>
+            <p class="meta" id="lbMeta"></p>
+          </div>
+          <button class="like" type="button" id="lbLike" aria-pressed="false" aria-label="Like photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span id="lbLikeCount">0</span>
+          </button>
+        </div>
+        <p class="lb-text" id="lbText"></p>
+        <div class="lb-tags" id="lbTags"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ─────────────────────────────────────────────────────────────
+       CREST OF DD — Photography by Brayan
+       Drop Brayan's WhatsApp number here (international, no + or spaces).
+       Leave "" to fall back to Copy Inquiry only.
+       ───────────────────────────────────────────────────────────── */
+    const WHATSAPP_NUMBER = "94787198588";
+
+    const PHOTOS = [
+  {
+    "id": 8,
+    "title": "The Autumn Path",
+    "caption": "රන්වන් කොළ වැටෙන සරත් කාලයක නිස්කලංක පාරක් 🍂🧡 හිරු එළිය ගස් අතරින් පෙරී එන හැටි.",
+    "category": "travel",
+    "device": "phone",
+    "isEdited": false,
+    "featured": false,
+    "isCover": false,
+    "place": "Korea/Pyeongtaek-si/Ichung-dong",
+    "takenOn": "2025-11-29",
+    "dateLabel": "29 Nov 2025",
+    "image": "images/autumn-path.jpg",
+    "beforeImage": null,
+    "width": 1050,
+    "height": 1400,
+    "likes": 0,
+    "createdAt": "2026-12-28T13:14:54.183Z"
+  },
+  {
+    "id": 7,
+    "title": "Night Bus",
+    "caption": "හැමෝම ගෙදර යන වෙලාවට, තව කෙනෙක්ගේ ගමන පටන් ගන්නවා 🌃🚌",
+    "category": "street",
+    "device": "phone",
+    "isEdited": false,
+    "featured": false,
+    "isCover": false,
+    "place": "Korea/Gimpo-si/Sau-dong",
+    "takenOn": "2026-10-03",
+    "dateLabel": "3 Oct 2026",
+    "image": "images/night-bus.jpg",
+    "beforeImage": null,
+    "width": 1050,
+    "height": 1400,
+    "likes": 0,
+    "createdAt": "2026-12-28T13:07:46.036Z"
+  },
+  {
+    "id": 6,
+    "title": "Under the Flower Dome",
+    "caption": "දම් පාට මල් වැස්සක් යට නිස්කලංක මොහොතක් 🌸💜 Aegibong වලදී හමුවුණු ලස්සනම තැනක්.",
+    "category": "travel",
+    "device": "phone",
+    "isEdited": false,
+    "featured": false,
+    "isCover": false,
+    "place": "Korea/Gimpo-si/Jogang-ri",
+    "takenOn": "2026-10-16",
+    "dateLabel": "16 Oct 2026",
+    "image": "images/flower-dome.jpg",
+    "beforeImage": null,
+    "width": 1050,
+    "height": 1400,
+    "likes": 0,
+    "createdAt": "2026-12-28T12:53:52.618Z"
+  },
+  {
+    "id": 5,
+    "title": "Christmas in the City",
+    "caption": "සීතල නගරයක උණුසුම් නත්තලක් 🎄❤️ රතු සැරසිලි, තෑගි පෙට්ටි, ඒ මැද පුංචි සතුටක්.",
+    "category": "travel",
+    "device": "phone",
+    "isEdited": true,
+    "featured": false,
+    "isCover": false,
+    "place": "Korea/Seoul",
+    "takenOn": "2026-12-19",
+    "dateLabel": "19 Dec 2026",
+    "image": "images/christmas-in-the-city.jpg",
+    "beforeImage": "images/christmas-in-the-city-before.jpg",
+    "width": 1122,
+    "height": 1122,
+    "likes": 0,
+    "createdAt": "2026-12-28T12:47:14.515Z"
+  },
+  {
+    "id": 4,
+    "title": "A Library of Stars",
+    "caption": "තරු එළියෙන් පිරුණු පුස්තකාලයක් 📚✨ නත්තල් සැරසිලි මැද පොත් දහස් ගාණක්, හරියට සුරංගනා කතාවක් වගේ. Sony A7M5 camera එකෙන් ගත්තේ 📸",
+    "category": "travel",
+    "device": "camera",
+    "isEdited": false,
+    "featured": true,
+    "isCover": false,
+    "place": "Korea/Seoul/Starfield Library",
+    "takenOn": "2026-12-19",
+    "dateLabel": "19 Dec 2026",
+    "image": "images/library-of-stars.jpg",
+    "beforeImage": null,
+    "width": 1320,
+    "height": 882,
+    "likes": 0,
+    "createdAt": "2026-12-28T12:45:33.967Z"
+  },
+  {
+    "id": 3,
+    "title": "The Glass Mountain",
+    "caption": "වීදුරු කන්දක් වගේ නගරය මැද නැගී සිටින අමුතුම ගොඩනැගිල්ලක් 🏙️✨ ගමනකදී ඇහැට අහුවුණු ලස්සනම දසුනක්.",
+    "category": "travel",
+    "device": "phone",
+    "isEdited": false,
+    "featured": false,
+    "isCover": false,
+    "place": "Korea/Suwon",
+    "takenOn": "2026-10-03",
+    "dateLabel": "3 Oct 2026",
+    "image": "images/glass-mountain.jpg",
+    "beforeImage": null,
+    "width": 1050,
+    "height": 1400,
+    "likes": 0,
+    "createdAt": "2026-12-28T12:28:04.323Z"
+  },
+  {
+    "id": 2,
+    "title": "City Lights at Dusk",
+    "caption": "සැඳෑ අහස රන්වන් වෙද්දී, නගරයේ වාහන ආලෝකයෙන් පාර පුරා චිත්‍ර අඳිනවා 🌆✨",
+    "category": "travel",
+    "device": "phone",
+    "isEdited": true,
+    "featured": true,
+    "isCover": false,
+    "place": "Korea/Suwon",
+    "takenOn": "2026-10-09",
+    "dateLabel": "9 Oct 2026",
+    "image": "images/city-lights-at-dusk.jpg",
+    "beforeImage": "images/city-lights-at-dusk-before.jpg",
+    "width": 1193,
+    "height": 896,
+    "likes": 0,
+    "createdAt": "2026-12-28T12:24:43.731Z"
+  },
+  {
+    "id": 1,
+    "title": "Golden hour by sea",
+    "caption": "දවසේ මහන්සිය නිවන, අහසම ගිනි ගන්නා සැඳෑවක් 🌅✨",
+    "category": "travel",
+    "device": "phone",
+    "isEdited": true,
+    "featured": false,
+    "isCover": true,
+    "place": "Sri Lanka/Carolina Beach/Chilaw",
+    "takenOn": "2026-10-21",
+    "dateLabel": "21 Oct 2026",
+    "image": "images/golden-hour.jpg",
+    "beforeImage": "images/golden-hour-before.jpg",
+    "width": 1064,
+    "height": 1400,
+    "likes": 0,
+    "createdAt": "2026-12-28T11:53:33.752Z"
+  }
+];
+
+    const CATEGORY = {
+      travel: { en: "Travel", hint: "Places I wander, frames I bring home" },
+      street: { en: "Street", hint: "City streets and night lights" }
+    };
+
+    const ICON = {
+      heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+      camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+      phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg>'
+    };
+
+    const esc = (s) => String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+    const state = { collection: "all", type: "all", search: "", sort: "curated" };
+
+    /* ---------- Likes (persisted in localStorage) ---------- */
+    let liked = loadLikes();
+    function loadLikes() {
+      try {
+        const raw = window.localStorage.getItem("brayan-portfolio-likes");
+        const arr = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(arr) ? arr.filter(n => typeof n === "number") : []);
+      } catch (e) { return new Set(); }
+    }
+    function saveLikes() {
+      try { window.localStorage.setItem("brayan-portfolio-likes", JSON.stringify([...liked])); } catch (e) {}
+    }
+    function likeCount(p) { return (p.likes || 0) + (liked.has(p.id) ? 1 : 0); }
+
+    /* ---------- Gallery ---------- */
+    const grid = document.getElementById("photoGrid");
+    const countEl = document.getElementById("galleryCount");
+    const emptyEl = document.getElementById("galleryEmpty");
+    const emptyTextEl = document.getElementById("galleryEmptyText");
+    const searchInput = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+    const collectionPills = document.getElementById("collectionPills");
+    const typePills = document.getElementById("typePills");
+
+    function filteredPhotos() {
+      const q = state.search.trim().toLowerCase();
+      let list = PHOTOS.filter((p) => {
+        if (state.collection !== "all" && p.category !== state.collection) return false;
+        if (state.type === "camera" && p.device !== "camera") return false;
+        if (state.type === "phone" && p.device !== "phone") return false;
+        if (state.type === "edited" && !p.isEdited) return false;
+        if (q) {
+          const hay = [p.title, p.caption, p.place, CATEGORY[p.category].en].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (state.sort === "newest") list = [...list].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+      if (state.sort === "liked") list = [...list].sort((a, b) => likeCount(b) - likeCount(a));
+      return list;
+    }
+
+    function cardHTML(p) {
+      const cat = CATEGORY[p.category].en;
+      const badges = [
+        p.featured ? '<span class="badge">Best Of</span>' : "",
+        p.isEdited ? '<span class="badge plain">Edited</span>' : ""
+      ].join("");
+      const isCamera = p.device === "camera";
+      const devLabel = isCamera ? "Shot on camera" : "Shot on phone";
+      const icon = isCamera ? ICON.camera : ICON.phone;
+      const pressed = liked.has(p.id);
+      return `<article class="card">
+        <button class="card-media" type="button" data-open="${p.id}" aria-label="View ${esc(p.title)} larger">
+          <img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" decoding="async" width="${p.width}" height="${p.height}">
+          ${badges ? `<span class="badges">${badges}</span>` : ""}
+        </button>
+        <div class="card-body">
+          <h3>${esc(p.title)}</h3>
+          <p class="meta">${esc(cat)} · ${esc(p.place)} · ${esc(p.dateLabel)}</p>
+        </div>
+        <div class="card-foot">
+          <span class="device" title="${devLabel}" aria-label="${devLabel}">${icon}</span>
+          <button class="like" type="button" data-like="${p.id}" aria-pressed="${pressed}" aria-label="${pressed ? "Unlike" : "Like"} ${esc(p.title)}">${ICON.heart}<span>${likeCount(p)}</span></button>
+        </div>
+      </article>`;
+    }
+
+    function renderGallery() {
+      const list = filteredPhotos();
+      grid.innerHTML = list.map(cardHTML).join("");
+      countEl.textContent = list.length === 1 ? "Showing 1 photo" : `Showing ${list.length} photos`;
+      grid.hidden = list.length === 0;
+      emptyEl.hidden = list.length !== 0;
+      if (list.length === 0) {
+        emptyTextEl.textContent = state.search.trim()
+          ? `No photos match “${state.search.trim()}”.`
+          : "No photos match these filters yet.";
+      }
+    }
+
+    function syncLikeUI() {
+      document.querySelectorAll("[data-like]").forEach((btn) => {
+        const id = Number(btn.dataset.like);
+        const p = PHOTOS.find((x) => x.id === id);
+        if (!p) return;
+        const on = liked.has(id);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        btn.setAttribute("aria-label", (on ? "Unlike " : "Like ") + p.title);
+        const span = btn.querySelector("span");
+        if (span) span.textContent = likeCount(p);
+      });
+      if (lbPhotoId != null) {
+        const p = PHOTOS.find((x) => x.id === lbPhotoId);
+        if (p) {
+          const on = liked.has(p.id);
+          lbLike.setAttribute("aria-pressed", on ? "true" : "false");
+          lbLike.setAttribute("aria-label", (on ? "Unlike " : "Like ") + p.title);
+          lbLikeCount.textContent = likeCount(p);
+        }
+      }
+    }
+
+    function toggleLike(id) {
+      if (liked.has(id)) liked.delete(id); else liked.add(id);
+      saveLikes();
+      if (state.sort === "liked") renderGallery();
+      syncLikeUI();
+    }
+
+    /* ---------- Filters & search ---------- */
+    function setCollectionFilter(value) {
+      state.collection = value;
+      collectionPills.querySelectorAll("[data-collection-filter]").forEach((b) => {
+        b.setAttribute("aria-pressed", b.dataset.collectionFilter === value ? "true" : "false");
+      });
+    }
+    function setTypeFilter(value) {
+      state.type = value;
+      typePills.querySelectorAll("[data-type-filter]").forEach((b) => {
+        b.setAttribute("aria-pressed", b.dataset.typeFilter === value ? "true" : "false");
+      });
+    }
+    function clearFilters() {
+      state.search = "";
+      searchInput.value = "";
+      setCollectionFilter("all");
+      setTypeFilter("all");
+      renderGallery();
+    }
+
+    collectionPills.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-collection-filter]");
+      if (!btn) return;
+      setCollectionFilter(btn.dataset.collectionFilter);
+      renderGallery();
+    });
+    typePills.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-type-filter]");
+      if (!btn) return;
+      setTypeFilter(btn.dataset.typeFilter);
+      renderGallery();
+    });
+    searchInput.addEventListener("input", () => { state.search = searchInput.value; renderGallery(); });
+    sortSelect.addEventListener("change", () => { state.sort = sortSelect.value; renderGallery(); });
+    document.getElementById("clearFilters").addEventListener("click", clearFilters);
+    document.getElementById("seeEdited").addEventListener("click", () => {
+      clearFilters();
+      setTypeFilter("edited");
+      renderGallery();
+      document.getElementById("gallery").scrollIntoView({ behavior: "smooth" });
+    });
+
+    /* Collection cards in the Collections section */
+    document.querySelectorAll("[data-collection]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.search = "";
+        searchInput.value = "";
+        setTypeFilter("all");
+        setCollectionFilter(btn.dataset.collection);
+        renderGallery();
+        document.getElementById("gallery").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    /* CTA band → scroll to booking form */
+    document.querySelectorAll("[data-scroll-to]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById(btn.dataset.scrollTo).scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    /* ---------- Card clicks (open lightbox / like) ---------- */
+    document.addEventListener("click", (e) => {
+      const likeBtn = e.target.closest("[data-like]");
+      if (likeBtn) { toggleLike(Number(likeBtn.dataset.like)); return; }
+      const openBtn = e.target.closest("[data-open]");
+      if (openBtn) { openLightbox(Number(openBtn.dataset.open)); }
+    });
+
+    /* ---------- Lightbox ---------- */
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbMeta = document.getElementById("lbMeta");
+    const lbText = document.getElementById("lbText");
+    const lbTags = document.getElementById("lbTags");
+    const lbLike = document.getElementById("lbLike");
+    const lbLikeCount = document.getElementById("lbLikeCount");
+    const lbClose = document.getElementById("lbClose");
+    const lbPrev = document.getElementById("lbPrev");
+    const lbNext = document.getElementById("lbNext");
+    let lbPhotoId = null;
+    let lbList = [];
+    let lbIndex = 0;
+    let lbOpener = null;
+    let lbShowBefore = false;
+    const lbToggle = document.createElement("button");
+
+    lbToggle.type = "button";
+    lbToggle.className = "pill lb-toggle";
+    lbToggle.hidden = true;
+    lbToggle.textContent = "Show before";
+    lbToggle.addEventListener("click", () => {
+      lbShowBefore = !lbShowBefore;
+      applyLightboxImage();
+    });
+
+    function openLightbox(id) {
+      const p = PHOTOS.find((x) => x.id === id);
+      if (!p) return;
+      const list = filteredPhotos();
+      lbList = list.some((x) => x.id === id) ? list : PHOTOS;
+      lbIndex = Math.max(0, lbList.findIndex((x) => x.id === id));
+      lbOpener = document.activeElement;
+      lbPhotoId = id;
+      lb.hidden = false;
+      document.documentElement.classList.add("no-scroll");
+      showLightboxPhoto();
+      lbClose.focus();
+    }
+
+    function applyLightboxImage() {
+      const p = PHOTOS.find((x) => x.id === lbPhotoId);
+      if (!p) return;
+      if (lbShowBefore && p.beforeImage) {
+        lbImg.src = p.beforeImage;
+        lbImg.alt = p.title + " — before editing";
+        lbToggle.textContent = "Show after";
+      } else {
+        lbImg.src = p.image;
+        lbImg.alt = p.title + " — after editing";
+        lbToggle.textContent = "Show before";
+      }
+    }
+
+    function showLightboxPhoto() {
+      const p = lbList[lbIndex];
+      if (!p) return;
+      lbPhotoId = p.id;
+      lbShowBefore = false;
+      applyLightboxImage();
+      lbTitle.textContent = p.title;
+      lbMeta.textContent = [CATEGORY[p.category].en, p.place, p.dateLabel].filter(Boolean).join(" · ");
+      lbText.textContent = p.caption || "";
+      lbTags.innerHTML = [
+        p.featured ? '<span class="lb-tag gold">Best Of</span>' : "",
+        p.isEdited ? '<span class="lb-tag">Edited</span>' : "",
+        `<span class="lb-tag">${p.device === "camera" ? "Shot on camera" : "Shot on phone"}</span>`
+      ].join("");
+      if (p.beforeImage) lbTags.appendChild(lbToggle);
+      lbToggle.hidden = !p.beforeImage;
+      lbToggle.textContent = "Show before";
+      const on = liked.has(p.id);
+      lbLike.setAttribute("aria-pressed", on ? "true" : "false");
+      lbLike.setAttribute("aria-label", (on ? "Unlike " : "Like ") + p.title);
+      lbLikeCount.textContent = likeCount(p);
+    }
+
+    function closeLightbox() {
+      lb.hidden = true;
+      lbPhotoId = null;
+      document.documentElement.classList.remove("no-scroll");
+      if (lbOpener && typeof lbOpener.focus === "function") lbOpener.focus();
+    }
+    function stepLightbox(dir) {
+      if (!lbList.length) return;
+      lbIndex = (lbIndex + dir + lbList.length) % lbList.length;
+      showLightboxPhoto();
+    }
+
+    lbClose.addEventListener("click", closeLightbox);
+    lbPrev.addEventListener("click", () => stepLightbox(-1));
+    lbNext.addEventListener("click", () => stepLightbox(1));
+    lbLike.addEventListener("click", () => { if (lbPhotoId != null) toggleLike(lbPhotoId); });
+    lb.querySelectorAll("[data-lb-close]").forEach((el) => el.addEventListener("click", closeLightbox));
+
+    document.addEventListener("keydown", (e) => {
+      if (lb.hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); closeLightbox(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); stepLightbox(-1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); stepLightbox(1); }
+      else if (e.key === "Tab") {
+        const focusables = [lbClose, lbPrev, lbNext, lbLike, lbToggle].filter((el) => !el.hidden && el.offsetParent !== null);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    /* ---------- Before / After slider ---------- */
+    const ba = document.getElementById("ba");
+    const baRange = document.getElementById("baRange");
+    function setBA(value) {
+      const v = Math.max(0, Math.min(100, Number(value)));
+      ba.style.setProperty("--pos", v + "%");
+      baRange.value = String(v);
+    }
+    baRange.addEventListener("input", () => setBA(baRange.value));
+    let baDragging = false;
+    function baFromEvent(e) {
+      const r = ba.getBoundingClientRect();
+      if (!r.width) return;
+      setBA(((e.clientX - r.left) / r.width) * 100);
+    }
+    ba.addEventListener("pointerdown", (e) => {
+      baDragging = true;
+      if (ba.setPointerCapture) { try { ba.setPointerCapture(e.pointerId); } catch (err) {} }
+      baFromEvent(e);
+    });
+    ba.addEventListener("pointermove", (e) => { if (baDragging) baFromEvent(e); });
+    ba.addEventListener("pointerup", () => { baDragging = false; });
+    ba.addEventListener("pointercancel", () => { baDragging = false; });
+    setBA(50);
+
+    /* ---------- Inquiry form → WhatsApp ---------- */
+    const form = document.getElementById("inquiryForm");
+    const formMsg = document.getElementById("formMsg");
+    const resultBox = document.getElementById("inquiryResult");
+    const resultSub = document.getElementById("resultSub");
+    const resultPreview = document.getElementById("inquiryPreview");
+    const openWhatsApp = document.getElementById("openWhatsApp");
+    const copyInquiry = document.getElementById("copyInquiry");
+    const inqName = document.getElementById("inqName");
+    const inqContact = document.getElementById("inqContact");
+    const inqDate = document.getElementById("inqDate");
+    const inqPlace = document.getElementById("inqPlace");
+    const inqDetails = document.getElementById("inqDetails");
+    let lastMessage = "";
+
+    function waLink(text) {
+      const base = "https://wa.me/" + WHATSAPP_NUMBER;
+      if (!WHATSAPP_NUMBER) return "";
+      return base + (text ? "?text=" + encodeURIComponent(text) : "");
+    }
+
+    function buildInquiryMessage(d) {
+      const lines = ["Hello Brayan! I'd like to book a shoot.", ""];
+      lines.push("Name: " + d.name);
+      lines.push("Contact: " + d.contact);
+      lines.push("Event: " + d.event);
+      if (d.date) {
+        // Format the date readably (no timezone shift: parse as local date parts)
+        const parts = d.date.split("-").map(Number);
+        let pretty = d.date;
+        if (parts.length === 3) {
+          const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+          pretty = dt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+        }
+        lines.push("Date: " + pretty);
+      }
+      if (d.place) lines.push("Place: " + d.place);
+      if (d.details) lines.push("Details: " + d.details);
+      return lines.join("\n");
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      formMsg.textContent = "";
+      inqName.classList.remove("invalid");
+      inqContact.classList.remove("invalid");
+
+      const name = inqName.value.trim();
+      const contact = inqContact.value.trim();
+      if (!name || !contact) {
+        formMsg.textContent = "Please add your name and a contact so I can reply.";
+        (name ? inqContact : inqName).classList.add("invalid");
+        (name ? inqContact : inqName).focus();
+        return;
+      }
+
+      const d = {
+        name,
+        contact,
+        event: (form.querySelector('input[name="event"]:checked') || {}).value || "Other Event",
+        date: inqDate.value,
+        place: inqPlace.value.trim(),
+        details: inqDetails.value.trim()
+      };
+      lastMessage = buildInquiryMessage(d);
+      resultPreview.textContent = lastMessage;
+
+      if (WHATSAPP_NUMBER) {
+        const url = waLink(lastMessage);
+        openWhatsApp.href = url;
+        resultSub.textContent = "WhatsApp is opening with your details — if it didn't, tap Open WhatsApp below.";
+        const win = window.open(url, "_blank", "noopener");
+        if (!win) resultSub.textContent = "Tap Open WhatsApp below to send your inquiry.";
+      } else {
+        openWhatsApp.hidden = true;
+        resultSub.textContent = "Copy your inquiry and send it to Brayan on TikTok @its_brayan_demiya.";
+      }
+
+      resultBox.hidden = false;
+      resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      copyInquiry.textContent = "Copy inquiry";
+    });
+
+    copyInquiry.addEventListener("click", async () => {
+      if (!lastMessage) return;
+      const label = copyInquiry.textContent;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(lastMessage);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = lastMessage;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        copyInquiry.textContent = "Copied ✓";
+        window.setTimeout(() => { copyInquiry.textContent = label; }, 2000);
+      } catch (err) {
+        copyInquiry.textContent = "Select & copy from the box above";
+        window.setTimeout(() => { copyInquiry.textContent = label; }, 2500);
+      }
+    });
+
+    /* ---------- Header state & scroll spy ---------- */
+    const header = document.getElementById("siteHeader");
+    const navLinks = Array.from(document.querySelectorAll(".main-nav a"));
+    const spySections = [
+      { el: document.getElementById("best"), nav: "gallery" },
+      { el: document.getElementById("gallery"), nav: "gallery" },
+      { el: document.getElementById("edited"), nav: "gallery" },
+      { el: document.getElementById("shoots"), nav: "shoots" },
+      { el: document.getElementById("collections"), nav: "collections" },
+      { el: document.getElementById("about"), nav: "about" }
+    ];
+    function setActiveNav(nav) {
+      navLinks.forEach((a) => a.classList.toggle("active", a.dataset.nav === nav));
+    }
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 24);
+    }, { passive: true });
+
+    if ("IntersectionObserver" in window) {
+      const spy = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const match = spySections.find((s) => s.el === entry.target);
+          if (match) setActiveNav(match.nav);
+        });
+      }, { rootMargin: "-38% 0px -55% 0px" });
+      spySections.forEach((s) => { if (s.el) spy.observe(s.el); });
+
+      const reveal = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+      document.querySelectorAll(".reveal").forEach((el) => reveal.observe(el));
+    } else {
+      document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+    }
+
+    /* ---------- Init ---------- */
+    renderGallery();
+  </script>
+</body>
+</html>
