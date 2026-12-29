@@ -89,17 +89,29 @@
     .main-nav a.active { color: var(--accent); background: var(--accent-soft); }
     @media (max-width: 560px) {
       .site-header { padding: 0 12px; gap: 6px; }
-      .brand-text small { display: none; }
       .brand-text strong { font-size: 13.5px; letter-spacing: .04em; white-space: nowrap; }
       .mark { width: 27px; height: 27px; }
       .brand { gap: 6px; }
       .main-nav { gap: 0; }
       .main-nav a { padding: 6px 7px; font-size: 12px; }
     }
+    /* Phones (~390px): keep the gold aperture + CREST OF DD / BY BRAYAN name in the header — sized to fit, never hidden */
     @media (max-width: 440px) {
-      .brand-text { display: none; }
+      .site-header { padding: 0 10px; gap: 4px; }
+      .brand { gap: 5px; flex: none; }
+      .mark { width: 26px; height: 26px; }
+      .brand-text strong { font-size: 12.5px; letter-spacing: .02em; }
+      .brand-text small { font-size: 7.5px; letter-spacing: .22em; margin-top: 3px; }
       .main-nav { margin-left: auto; }
-      .main-nav a { padding: 6px 6px; font-size: 11.5px; }
+      .main-nav a { padding: 6px 5px; font-size: 11px; }
+    }
+    @media (max-width: 359px) {
+      .site-header { padding: 0 8px; }
+      .brand { gap: 4px; }
+      .mark { width: 22px; height: 22px; }
+      .brand-text strong { font-size: 11px; }
+      .brand-text small { font-size: 6.5px; letter-spacing: .16em; }
+      .main-nav a { padding: 6px 3px; font-size: 10px; }
     }
 
     /* ---------- Buttons & pills ---------- */
@@ -261,6 +273,10 @@
       box-shadow: 0 10px 15px -3px rgba(0, 0, 0, .1), 0 4px 6px -4px rgba(0, 0, 0, .1); cursor: pointer;
     }
     .intro-skip svg { width: 1rem; height: 1rem; }
+    @media (max-width: 359px) {
+      .intro-mark svg { width: 5rem; height: 5rem; }
+      .intro-word { font-size: 1.5rem; line-height: 1.9rem; }
+    }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
