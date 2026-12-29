@@ -133,8 +133,8 @@
       overflow: hidden; isolation: isolate;
     }
     .hero-bg { position: absolute; inset: 0; z-index: -2; }
-    .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; animation: hero-drift 26s ease-in-out infinite alternate; will-change: transform; }
-    @keyframes hero-drift { from { transform: scale(1.02); } to { transform: scale(1.08); } }
+    /* Original Muse hero-zoom: cover starts at 1.08 and settles to 1 over 2.4s behind the opening */
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 62%; animation: hero-zoom 2.4s cubic-bezier(.22, 1, .36, 1) both; will-change: transform; }
     .hero::before {
       content: ""; position: absolute; inset: 0; z-index: -1;
       background:
@@ -146,11 +146,33 @@
       display: grid; grid-template-columns: minmax(0, 1fr) 320px;
       align-items: center; gap: clamp(24px, 5vw, 64px);
     }
-    .hero-title {
+    /* Original Muse hero brand: letter-by-letter stagger, gold glow-in, 7s shimmer on a 70ms/90ms step */
+    .hero-brand {
       margin: 0; font-family: var(--font-display); font-weight: 500;
-      font-size: clamp(3.05rem, 7.6vw, 6.3rem); line-height: .95; letter-spacing: .025em;
+      font-size: 11vw; line-height: .95; letter-spacing: .03em;
+      text-transform: uppercase; white-space: nowrap;
     }
-    .hero-title .gold { color: var(--accent); font-style: italic; }
+    @media (min-width: 40rem) { .hero-brand { font-size: 3.75rem; } }
+    @media (min-width: 64rem) { .hero-brand { font-size: 4.5rem; } }
+    @media (min-width: 80rem) { .hero-brand { font-size: 5rem; } }
+    .hero-brand-letter {
+      display: inline-block; opacity: 0; color: var(--letter-end, var(--text));
+      will-change: transform, opacity, filter;
+    }
+    .hero-brand-space { display: inline-block; width: .28em; }
+    .hero-brand.is-live .hero-brand-letter {
+      animation: .9s cubic-bezier(.22, 1, .36, 1) both hero-letter-in, 7s ease-in-out infinite hero-letter-shimmer;
+      animation-delay: calc(.15s + var(--i) * 70ms), calc(2.2s + var(--i) * 90ms);
+    }
+    .hero-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; opacity: 0; }
+    .hero-eyebrow-line {
+      flex: none; height: 1px; width: 2.5rem; background: var(--accent);
+      transform-origin: left center; transform: scaleX(0);
+    }
+    .hero-eyebrow-text { display: inline-block; will-change: transform, opacity, filter, letter-spacing; }
+    .hero-eyebrow.is-live { opacity: 1; }
+    .hero-eyebrow.is-live .hero-eyebrow-line { animation: .7s cubic-bezier(.22, 1, .36, 1) 1.6s both hero-eyebrow-line-in; }
+    .hero-eyebrow.is-live .hero-eyebrow-text { animation: .9s cubic-bezier(.22, 1, .36, 1) 1.65s both hero-eyebrow-text-in; }
     .hero-sub {
       margin: 20px 0 0; font-family: var(--font-display); font-style: italic;
       font-size: clamp(1.25rem, 2.1vw, 1.65rem); line-height: 1.3; color: var(--accent);
@@ -193,11 +215,64 @@
     .section-note { margin: 0; font-size: 14.5px; color: var(--dim); }
     .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.22, 1, .36, 1), transform .8s cubic-bezier(.22, 1, .36, 1); }
     .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* ---------- Original Muse motion: keyframes, opening, rise-in ---------- */
+    @keyframes aperture-spin { 0% { transform: rotate(0); } to { transform: rotate(360deg); } }
+    @keyframes rise-in { 0% { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes sheet-in { 0% { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes hero-art-drift { 0% { transform: scale(1.02); } to { transform: scale(1.09); } }
+    @keyframes intro-mark { 0% { opacity: 0; transform: scale(.92) rotate(-14deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+    @keyframes intro-fade-up { 0% { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes intro-letter { 0% { opacity: 0; transform: translateY(.38em) scale(.9); filter: blur(9px); color: var(--accent); text-shadow: 0 0 26px #e3b34fd9; } 55% { opacity: 1; filter: blur(0); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); color: var(--letter-end, var(--text)); text-shadow: 0 0 #e3b34f00; } }
+    @keyframes intro-line { 0% { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+    @keyframes intro-leave { 0% { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+    @keyframes hero-zoom { 0% { transform: scale(1.08); } to { transform: scale(1); } }
+    @keyframes hero-letter-in { 0% { opacity: 0; transform: translateY(.34em) scale(.92); filter: blur(10px); color: var(--accent); text-shadow: 0 0 30px #e3b34fe6; } 55% { opacity: 1; filter: blur(0); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); color: var(--letter-end, var(--text)); text-shadow: 0 0 #e3b34f00; } }
+    @keyframes hero-letter-shimmer { 0%, 16%, to { transform: translateY(0); color: var(--letter-end, var(--text)); text-shadow: 0 0 #e3b34f00; } 8% { transform: translateY(-.045em); color: #f6cf7d; text-shadow: 0 0 26px #e3b34fbf; } }
+    @keyframes hero-eyebrow-line-in { 0% { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+    @keyframes hero-eyebrow-text-in { 0% { opacity: 0; transform: translateY(.55em); filter: blur(6px); letter-spacing: .62em; color: #f6cf7d; text-shadow: 0 0 22px #e3b34fcc; } 55% { opacity: 1; filter: blur(0); } to { opacity: 1; transform: translateY(0); filter: blur(0); letter-spacing: .34em; color: var(--accent); text-shadow: 0 0 #e3b34f00; } }
+    .rise-in { animation: .7s cubic-bezier(.22, 1, .36, 1) both rise-in; }
+    .sheet-in { animation: .35s cubic-bezier(.22, 1, .36, 1) both sheet-in; }
+    .aperture-spin { animation: 90s linear infinite aperture-spin; transform-origin: center; }
+
+    /* Opening — exact port of the Muse "Opening" dialog: mark 1.1s, letters 0.45s + i*85ms, line 1.6s, tag 1.78s, leave 2.45s (0.45s ease-in), done 2.9s */
+    .intro { position: fixed; inset: 0; z-index: 70; overflow: hidden; background: var(--bg); color: var(--text); }
+    .intro.intro-leave { animation: .45s ease-in both intro-leave; }
+    .intro-glow { pointer-events: none; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 45% at 50% 42%, rgba(232, 179, 75, .10), transparent 65%); }
+    .intro-inner { position: relative; display: flex; height: 100%; flex-direction: column; align-items: center; justify-content: center; padding: 0 1.5rem; text-align: center; }
+    .intro-mark { display: inline-block; color: var(--accent); animation: 1.1s cubic-bezier(.22, 1, .36, 1) both intro-mark; }
+    .intro-mark svg { width: 6rem; height: 6rem; }
+    @media (min-width: 40rem) { .intro-mark svg { width: 7rem; height: 7rem; } }
+    .intro-word {
+      margin: 2rem 0 0; display: flex; align-items: baseline; justify-content: center; gap: .16em;
+      font-family: var(--font-display); font-weight: 500; letter-spacing: .01em; text-wrap: balance;
+      font-size: 1.875rem; line-height: 2.25rem; white-space: nowrap; text-transform: uppercase;
+    }
+    @media (min-width: 40rem) { .intro-word { font-size: 2.25rem; line-height: 2.5rem; } }
+    .intro-word .intro-space { width: .3em; }
+    .intro-letter { display: inline-block; animation: .75s cubic-bezier(.22, 1, .36, 1) both intro-letter; will-change: transform, opacity, filter; }
+    .intro-line { margin-top: 1.5rem; display: block; height: 1px; width: 6rem; background: rgba(227, 179, 79, .7); transform-origin: center; animation: .7s cubic-bezier(.22, 1, .36, 1) both intro-line; }
+    .intro-fade-up { margin: 1.25rem 0 0; font-size: 11px; font-weight: 600; letter-spacing: .42em; text-transform: uppercase; color: var(--dim); animation: .8s cubic-bezier(.22, 1, .36, 1) both intro-fade-up; }
+    .intro-skip {
+      position: absolute; right: 1.25rem; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+      display: flex; align-items: center; gap: .5rem; padding: .625rem 1.25rem;
+      border-radius: 999px; border: 1px solid rgba(255, 255, 255, .5);
+      background: var(--text); color: var(--bg); font-size: .875rem; line-height: 1.25rem; font-weight: 600;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, .1), 0 4px 6px -4px rgba(0, 0, 0, .1); cursor: pointer;
+    }
+    .intro-skip svg { width: 1rem; height: 1rem; }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transition: none; transform: none; }
       .hero-bg img { animation: none; }
       .card-media img, .best-card img, .collection-card img { transition: none; }
+      .intro-mark, .intro-fade-up, .intro-letter, .intro-line, .intro-leave, .hero-zoom { animation: none; }
+      .hero-brand .hero-brand-letter, .hero-brand.is-live .hero-brand-letter { opacity: 1; filter: none; animation: none; transform: none; }
+      .hero-eyebrow, .hero-eyebrow.is-live { opacity: 1; }
+      .hero-eyebrow-line, .hero-eyebrow.is-live .hero-eyebrow-line, .hero-eyebrow.is-live .hero-eyebrow-text { filter: none; animation: none; transform: none; }
+      .aperture-spin, .rise-in, .sheet-in { animation: none; }
+      .hero-art { animation: none; }
     }
 
     /* ---------- Best Of ---------- */
@@ -208,10 +283,10 @@
       text-align: left; cursor: zoom-in; color: var(--text);
     }
     .best-card.lead { grid-column: span 2; border-color: rgba(227, 179, 79, .55); }
-    .best-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+    .best-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.4, 0, .2, 1); }
     .best-card.lead img { aspect-ratio: 3 / 2; }
     .best-card:not(.lead) img { aspect-ratio: 1 / 1; }
-    .best-card:hover img { transform: scale(1.04); }
+    .best-card:hover img { transform: scale(1.03); }
     .best-overlay {
       position: absolute; inset: auto 0 0 0; padding: 46px 20px 16px;
       background: linear-gradient(180deg, rgba(8, 8, 10, 0) 0%, rgba(8, 8, 10, .72) 55%, rgba(8, 8, 10, .92) 100%);
@@ -257,8 +332,8 @@
       position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; padding: 0;
       border: 0; overflow: hidden; background: var(--surface-2); cursor: zoom-in;
     }
-    .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-    .card-media:hover img { transform: scale(1.04); }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.4, 0, .2, 1); }
+    .card-media:hover img { transform: scale(1.03); }
     .badges { position: absolute; left: 10px; top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
     .badge {
       padding: 5px 9px; border-radius: 999px; font-size: 9.5px; font-weight: 600;
@@ -400,8 +475,8 @@
       display: block; padding: 0; overflow: hidden; text-align: left; color: var(--text);
       border: 1px solid rgba(255, 255, 255, .09); border-radius: 22px; background: var(--surface); cursor: pointer;
     }
-    .collection-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
-    .collection-card:hover img { transform: scale(1.04); }
+    .collection-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .7s cubic-bezier(.4, 0, .2, 1); }
+    .collection-card:hover img { transform: scale(1.05); }
     .collection-body { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 20px 20px; }
     .collection-body .num { font-family: var(--font-display); font-size: 15px; color: var(--accent); letter-spacing: .06em; }
     .collection-body h3 { margin: 2px 0 0; font-family: var(--font-display); font-weight: 500; font-size: 27px; line-height: 1.15; }
@@ -496,8 +571,48 @@
       .lb-btn { width: 38px; height: 38px; }
     }
   </style>
+  <noscript><style>.intro{display:none!important}.hero-brand-letter{opacity:1!important}.hero-eyebrow{opacity:1!important}.hero-eyebrow-line{transform:none!important}</style></noscript>
 </head>
 <body>
+
+  <!-- ================= OPENING (exact port of the Muse opening dialog) ================= -->
+  <div class="intro" id="intro" role="dialog" aria-label="Opening">
+    <div class="intro-glow" aria-hidden="true"></div>
+    <div class="intro-inner">
+      <span class="intro-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true">
+          <circle cx="24" cy="24" r="21.5" stroke-width="1.4"/>
+          <circle cx="24" cy="24" r="17.5" stroke-width="0.7" opacity="0.45"/>
+          <line x1="31.5" y1="24" x2="37" y2="11.5" stroke-width="1.4" stroke-linecap="round" transform="rotate(0 24 24)"/>
+          <line x1="31.5" y1="24" x2="37" y2="11.5" stroke-width="1.4" stroke-linecap="round" transform="rotate(60 24 24)"/>
+          <line x1="31.5" y1="24" x2="37" y2="11.5" stroke-width="1.4" stroke-linecap="round" transform="rotate(120 24 24)"/>
+          <line x1="31.5" y1="24" x2="37" y2="11.5" stroke-width="1.4" stroke-linecap="round" transform="rotate(180 24 24)"/>
+          <line x1="31.5" y1="24" x2="37" y2="11.5" stroke-width="1.4" stroke-linecap="round" transform="rotate(240 24 24)"/>
+          <line x1="31.5" y1="24" x2="37" y2="11.5" stroke-width="1.4" stroke-linecap="round" transform="rotate(300 24 24)"/>
+          <polygon points="31.5,24 27.75,30.5 20.25,30.5 16.5,24 20.25,17.5 27.75,17.5" stroke-width="1.4" stroke-linejoin="round"/>
+          <circle cx="24" cy="24" r="1.8" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <p class="intro-word" role="img" aria-label="CREST OF DD">
+        <span class="intro-letter" aria-hidden="true" style="animation-delay:.45s">C</span>
+        <span class="intro-letter" aria-hidden="true" style="animation-delay:.535s">R</span>
+        <span class="intro-letter" aria-hidden="true" style="animation-delay:.62s">E</span>
+        <span class="intro-letter" aria-hidden="true" style="animation-delay:.705s">S</span>
+        <span class="intro-letter" aria-hidden="true" style="animation-delay:.79s">T</span>
+        <span class="intro-space" aria-hidden="true"></span>
+        <span class="intro-letter" aria-hidden="true" style="animation-delay:.96s">O</span>
+        <span class="intro-letter" aria-hidden="true" style="animation-delay:1.045s">F</span>
+        <span class="intro-space" aria-hidden="true"></span>
+        <span class="intro-letter" aria-hidden="true" style="animation-delay:1.215s;--letter-end:var(--accent)">D</span>
+        <span class="intro-letter" aria-hidden="true" style="animation-delay:1.3s;--letter-end:var(--accent)">D</span>
+      </p>
+      <span class="intro-line" style="animation-delay:1.6s" aria-hidden="true"></span>
+      <p class="intro-fade-up" style="animation-delay:1.78s">Photography · By Brayan</p>
+    </div>
+    <button type="button" class="intro-skip" id="introSkip" aria-label="Skip the opening">Skip intro
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+  </div>
 
   <header class="site-header" id="siteHeader">
     <a class="brand" href="#top" aria-label="CREST OF DD — back to top">
@@ -529,17 +644,22 @@
       </div>
       <div class="hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow">Photography · By Brayan</p>
-          <h1 class="hero-title">CREST OF <span class="gold">DD</span></h1>
-          <p class="hero-sub">Weddings, birthdays, and moments worth keeping</p>
-          <p class="hero-lead">Wedding, birthday and event photography — plus travel, street, portraits and hand-edited work. Shot on camera and phone, finished one frame at a time.</p>
-          <div class="hero-actions">
+          <p class="eyebrow hero-eyebrow">
+            <span class="hero-eyebrow-line" aria-hidden="true"></span>
+            <span class="hero-eyebrow-text">Photography · By Brayan</span>
+          </p>
+          <h1 class="hero-brand" aria-label="CREST OF DD">
+            <span aria-hidden="true" class="hero-brand-letter" style="--i:0">C</span><span aria-hidden="true" class="hero-brand-letter" style="--i:1">R</span><span aria-hidden="true" class="hero-brand-letter" style="--i:2">E</span><span aria-hidden="true" class="hero-brand-letter" style="--i:3">S</span><span aria-hidden="true" class="hero-brand-letter" style="--i:4">T</span><span class="hero-brand-space" aria-hidden="true"></span><span aria-hidden="true" class="hero-brand-letter" style="--i:6">O</span><span aria-hidden="true" class="hero-brand-letter" style="--i:7">F</span><span class="hero-brand-space" aria-hidden="true"></span><span aria-hidden="true" class="hero-brand-letter" style="--i:9;--letter-end:var(--accent)">D</span><span aria-hidden="true" class="hero-brand-letter" style="--i:10;--letter-end:var(--accent)">D</span>
+          </h1>
+          <p class="hero-sub rise-in" style="animation-delay:.16s">Weddings, birthdays, and moments worth keeping</p>
+          <p class="hero-lead rise-in" style="animation-delay:.24s">Wedding, birthday and event photography — plus travel, street, portraits and hand-edited work. Shot on camera and phone, finished one frame at a time.</p>
+          <div class="hero-actions rise-in" style="animation-delay:.36s">
             <a class="btn btn-gold" href="#gallery">View the gallery
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
             </a>
             <a class="btn btn-outline" href="#book">Book a shoot</a>
           </div>
-          <div class="hero-stats" aria-label="Portfolio at a glance">
+          <div class="hero-stats rise-in" style="animation-delay:.44s" aria-label="Portfolio at a glance">
             <div class="stat"><strong>8</strong><span>Photos</span></div>
             <div class="stat"><strong>1</strong><span>On camera</span></div>
             <div class="stat"><strong>7</strong><span>On phone</span></div>
@@ -547,7 +667,7 @@
           <p class="hero-credit">Cover: Golden hour by sea · Sri Lanka/Carolina Beach/Chilaw</p>
         </div>
 
-        <aside class="shoot-card" aria-label="What I shoot">
+        <aside class="shoot-card rise-in" style="animation-delay:.42s" aria-label="What I shoot">
           <h2>What I shoot</h2>
           <ol>
             <li><a href="#shoots"><span class="num">01</span><span><strong>Weddings</strong><small>The day, the details, the people you love</small></span></a></li>
@@ -649,7 +769,7 @@
           </div>
         </div>
 
-        <div class="edited-media reveal">
+        <div class="edited-media reveal" style="transition-delay:.1s">
           <div class="ba-stage">
             <div class="ba" id="ba" style="--pos: 50%;">
               <img class="ba-after" src="images/christmas-in-the-city.jpg" alt="Christmas in the City — after editing" width="1122" height="1122">
@@ -842,7 +962,7 @@
           </div>
         </div>
 
-        <aside class="glance reveal" aria-label="At a Glance">
+        <aside class="glance reveal" style="transition-delay:.1s" aria-label="At a Glance">
           <h3>At a Glance</h3>
           <dl>
             <div><dt>Name</dt><dd>Brayan</dd></div>
@@ -905,6 +1025,41 @@
       </div>
     </div>
   </div>
+
+  <script>
+    /* ─────────────────────────────────────────────────────────────
+       Opening — exact port of the Muse opening dialog timing:
+       mark 1.1s; letters 0.45s + i*85ms (.75s); line 1.6s (.7s);
+       tag 1.78s (.8s); leave 2.45s (.45s ease-in); finish 2.9s.
+       Skipping (click / button) or reduced motion goes live at once.
+       ───────────────────────────────────────────────────────────── */
+    (function () {
+      var intro = document.getElementById("intro");
+      function goLive() {
+        var els = document.querySelectorAll(".hero-eyebrow, .hero-brand");
+        for (var i = 0; i < els.length; i++) els[i].classList.add("is-live");
+      }
+      if (!intro) { goLive(); return; }
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var t1 = null, t2 = null, done = false;
+      function finish() {
+        if (done) return;
+        done = true;
+        if (t1) window.clearTimeout(t1);
+        if (t2) window.clearTimeout(t2);
+        if (intro.parentNode) intro.parentNode.removeChild(intro);
+        goLive();
+      }
+      if (reduce) { finish(); return; }
+      try {
+        t1 = window.setTimeout(function () { intro.classList.add("intro-leave"); }, 2450);
+        t2 = window.setTimeout(finish, 2900);
+        intro.addEventListener("click", finish);
+        var skip = document.getElementById("introSkip");
+        if (skip) skip.addEventListener("click", function (e) { e.stopPropagation(); finish(); });
+      } catch (err) { finish(); }
+    })();
+  </script>
 
   <script>
     /* ─────────────────────────────────────────────────────────────
@@ -1547,7 +1702,7 @@
             obs.unobserve(entry.target);
           }
         });
-      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.12 });
       document.querySelectorAll(".reveal").forEach((el) => reveal.observe(el));
     } else {
       document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
